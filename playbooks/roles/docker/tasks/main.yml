@@ -1,0 +1,50 @@
+---
+# tasks file for role/docker
+
+- name: update system
+  apt:
+    name: "*"
+    state: latest
+
+- name: Install docker
+  apt:
+    name: docker.io
+    state: present
+
+- name: Start Docker service
+  service:
+    name: docker
+    state: started
+
+- name: Enable Docker service
+  systemd_service:
+    name: docker
+    enabled: true
+
+- name: Add users to docker group
+  user:
+    name: "{{ item }}"
+    groups: docker
+    append: true
+  loop: "{{ docker_users }}"
+
+- name: Retart Docker service
+  service:
+    name: docker
+    state: restarted
+
+- name: Register Docker version
+  shell: docker --version
+  register: docker_version
+
+- name: Print Docker version
+  debug:
+    var: "{{ docker_version.stdout }}"
+
+- name: Register Docker version
+  shell: docker ps
+  register: docker_ps
+
+- name: Print Docker version
+  debug:
+    var: "{{ docker_ps.stdout }}"

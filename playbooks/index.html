@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shivkumar Konnuri</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      overflow: hidden;
+    }
+
+    /* Animated background blobs */
+    body::before, body::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      filter: blur(80px);
+      animation: move 10s infinite alternate;
+    }
+
+    body::after {
+      top: 60%;
+      left: 60%;
+      animation-delay: 2s;
+    }
+
+    @keyframes move {
+      from { transform: translate(0,0); }
+      to { transform: translate(100px, 100px); }
+    }
+
+    /* Glass Card */
+    .card {
+      backdrop-filter: blur(15px);
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 40px;
+      width: 350px;
+      color: white;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .card h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-weight: 400;
+      margin-bottom: 20px;
+      color: #ddd;
+    }
+
+    .info {
+      text-align: left;
+      margin-top: 20px;
+    }
+
+    .info p {
+      margin: 8px 0;
+      font-size: 14px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 5px 10px;
+      border-radius: 10px;
+      margin: 5px;
+      font-size: 12px;
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #ccc;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Shivkumar Konnuri</h1>
+    <h3>QA Engineer | DevOps Learner</h3>
+
+    <div>
+      <span class="tag">Selenium</span>
+      <span class="tag">TestNG</span>
+      <span class="tag">Java</span>
+      <span class="tag">Linux</span>
+      <span class="tag">AWS</span>
+    </div>
+
+    <div class="info">
+      <p>💼 Experience: 9+ Years in QA</p>
+      <p>🧪 Specialization: Manual + Automation Testing</p>
+      <p>🚀 Learning: DevOps & Cloud Architecture</p>
+      <p>📍 Location: India</p>
+    </div>
+
+    <div class="footer">
+      Building quality systems & scalable solutions
+    </div>
+  </div>
+
+</body>
+</html>
